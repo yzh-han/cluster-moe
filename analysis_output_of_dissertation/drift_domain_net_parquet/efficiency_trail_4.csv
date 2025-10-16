@@ -1,0 +1,8 @@
+policy,avg-accuracy,computational-cost,accuracy-gain,efficiency,norm-eff
+GA-Drop,0.64,102.5,0.18,1.74,100.0
+Periodic,0.63,104.06,0.17,1.6,91.94
+GA-All,0.67,127.15,0.2,1.58,90.78
+Cluster-MoE,0.69,155.67,0.23,1.46,83.94
+AC-All,0.68,163.54,0.22,1.34,77.02
+AC-Drop,0.56,154.51,0.09,0.6,34.38
+Never,0.47,0.0,0.0,0.0,0.0

@@ -1,0 +1,91 @@
+# pyproject.toml
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "myproj"
+version = "1.0.0"
+description = "MoE ResNet example"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"    # Python version requirement
+dependencies = []                   # Dependencies
+
+# define runable command
+[project.scripts]
+# myproj-run = "myproj.run:main"
+# run-server = "myproj.run_server:main"
+# run-client = "myproj.run_client:main"
+# run-data = "myproj.run_data:main"
+
+# find packages at package root
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+##########################################################################
+[tool.myproj.config]
+log_level = "INFO"  # INFO, WARNING, INFO, DEBUG, etc.
+
+# - Runtime Config --------------------------------
+# General
+dataset_idxes = [0,]  # index of dataset to use
+domain_idxes = [0,]
+# Federate
+num-partitions=5
+policy = 3
+seed = 42  # random seed for reproducibility
+cluster_threshold = 0.7  # threshold for cluster assignment
+# Pretraing
+# --------------------------------------------------
+
+dataset_names = [
+    "dg5_parquet", "pacs_parquet"
+]
+data_server_ip = "http://localhost"
+data_server_port = 8097
+server_ip = "http://localhost"
+server_port = 8098
+
+# Pretraining config
+pretrain_sample_size = 100  # number of samples for pretraining
+
+# - Directories --------------------------------
+# dataset directory
+datasets_root = "datasets"
+# save directories
+save_root = "saves"
+pretrain_dir = "pretrain"
+results_dir = "saves/results"
+# pretrain_dir = "saves/pretrain_weights"
+
+# - Federate Process --------------------------------
+# retraining default settings
+# - general
+threshold = 0.70 # accuracy threshold for monitoring
+
+# - server
+retrain_rounds = 12     # dnumber of server rounds for retraining -------------------------------------- 1
+retrain_interval = 50  # for FixedRetrainPolicy, interval rounds of retraining
+cooldown = 30      # cooldown rounds after retraining
+# - clien state
+buffer_size = 50           # size of recent buffer for each client
+temporal_sensitivity = 50   # sensitivity for temporal monitoring
+
+# - default training settings -----------------------------
+# - - dataset
+device = "cuda"
+batch_size = 5         # batch size for each client
+epochs = 20             # number of local epochs for each round  --------------------------------------20 
+# - - optimization
+lr = 0.001    # learning rate for each client
+# - - sheduler
+scheduler_patience = 4  # patience for scheduler
+# - - early stopping
+patience = 8            # patience for early stopping
+# - - moe
+balance_weight = 0.05 # weight for balancing experts in MoE
+
+# ----------------------------------------------------
+
+############################################################################
